@@ -1,112 +1,153 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Products - SneakStyle</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
     <!-- Header -->
     <header class="header">
-        <div class="container">
-            <div class="nav-wrapper">
-                <div class="logo">
-                    <a href="index.html">SneakStyle</a>
-                    <small>by Hajeera unnisa</small>
-                </div>
+      <div class="container">
+        <div class="nav-wrapper">
+          <div class="logo">
+            <a href="index.html">SneakStyle</a>
+            <small>by Hajeera unnisa</small>
+          </div>
 
-                <nav class="nav-menu">
-                    <a href="index.html">Home</a>
-                    <a href="products.html?brand=Nike">Nike</a>
-                    <a href="products.html?brand=Adidas">Adidas</a>
-                    <a href="products.html?brand=Puma">Puma</a>
-                    <a href="products.html?brand=Converse">Converse</a>
-                </nav>
+          <nav class="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="products.html?brand=Nike">Nike</a>
+            <a href="products.html?brand=Adidas">Adidas</a>
+            <a href="products.html?brand=Puma">Puma</a>
+            <a href="products.html?brand=Converse">Converse</a>
+          </nav>
 
-                <div class="nav-actions">
-                    <div class="search-bar">
-                        <input type="text" id="searchInput" placeholder="Search sneakers...">
-                        <button onclick="searchProducts()">🔍</button>
-                    </div>
-                    <a href="cart.html" class="cart-icon">
-                        🛒 <span id="cartCount" class="badge">0</span>
-                    </a>
-                    <div class="user-menu">
-                        <span id="userGreeting">Guest</span>
-                        <div class="dropdown">
-                            <a href="login.html" id="loginLink">Login</a>
-                            <a href="account.html" id="accountLink" style="display:none;">My Account</a>
-                            <a href="admin.html" id="adminLink" style="display:none;">Admin</a>
-                            <a href="#" id="logoutLink" style="display:none;" onclick="logout()">Logout</a>
-                        </div>
-                    </div>
-                </div>
+          <div class="nav-actions">
+            <div class="search-bar">
+              <div style="position: relative; display: inline-block">
+                <input
+                  type="text"
+                  id="searchInput"
+                  placeholder="Search sneakers..."
+                  style="padding-right: 28px"
+                />
+                <button
+                  id="clearSearchBtn"
+                  type="button"
+                  style="
+                    position: absolute;
+                    right: 4px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    font-size: 16px;
+                    color: #ff6b35;
+                    background: none;
+                    cursor: pointer;
+                    display: none;
+                  "
+                  title="Clear search"
+                >
+                  ✖
+                </button>
+              </div>
+              <button onclick="searchProducts()">🔍</button>
             </div>
+            <a href="cart.html" class="cart-icon">
+              🛒 <span id="cartCount" class="badge">0</span>
+            </a>
+            <div class="user-menu">
+              <span id="userGreeting">Guest</span>
+              <div class="dropdown">
+                <a href="login.html" id="loginLink">Login</a>
+                <a href="account.html" id="accountLink" style="display: none"
+                  >My Account</a
+                >
+                <a href="admin.html" id="adminLink" style="display: none"
+                  >Admin</a
+                >
+                <a
+                  href="#"
+                  id="logoutLink"
+                  style="display: none"
+                  onclick="logout()"
+                  >Logout</a
+                >
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
     </header>
 
     <!-- Products Section -->
     <section class="products-section">
-        <div class="container">
-            <div class="products-header">
-                <h1 id="pageTitle">All Products</h1>
-                <div class="filter-controls">
-                    <select id="brandFilter" onchange="applyFilters()">
-                        <option value="">All Brands</option>
-                        <option value="Nike">Nike</option>
-                        <option value="Adidas">Adidas</option>
-                        <option value="Puma">Puma</option>
-                        <option value="Converse">Converse</option>
-                    </select>
-                    <select id="sortFilter" onchange="applySort()">
-                        <option value="">Sort By</option>
-                        <option value="price-low">Price: Low to High</option>
-                        <option value="price-high">Price: High to Low</option>
-                        <option value="name">Name A-Z</option>
-                    </select>
-                </div>
-            </div>
-
-            <div id="productsContainer" class="product-grid">
-                <!-- Products will be loaded here -->
-            </div>
-
-            <div id="noProducts" style="display: none; text-align: center; padding: 40px;">
-                <p>No products found.</p>
-            </div>
+      <div class="container">
+        <div class="products-header">
+          <h1 id="pageTitle">All Products</h1>
+          <div class="filter-controls">
+            <select id="brandFilter" onchange="applyFilters()">
+              <option value="">All Brands</option>
+              <option value="Nike">Nike</option>
+              <option value="Adidas">Adidas</option>
+              <option value="Puma">Puma</option>
+              <option value="Converse">Converse</option>
+            </select>
+            <select id="sortFilter" onchange="applySort()">
+              <option value="">Sort By</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="name">Name A-Z</option>
+            </select>
+          </div>
         </div>
+
+        <div id="productsContainer" class="product-grid">
+          <!-- Products will be loaded here -->
+        </div>
+
+        <div
+          id="noProducts"
+          style="display: none; text-align: center; padding: 40px"
+        >
+          <p>No products found.</p>
+        </div>
+      </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>About SneakStyle</h3>
-                    <p>Your premier destination for authentic sneakers and fashion from the world's top brands.</p>
-                </div>
-                <div class="footer-section">
-                    <h3>Quick Links</h3>
-                    <ul>
-                        <li><a href="products.html">Products</a></li>
-                        <li><a href="cart.html">Cart</a></li>
-                        <li><a href="account.html">My Account</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h3>Contact</h3>
-                    <p>Email: support@sneakstyle.com</p>
-                    <p>Phone: (555) 123-4567</p>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 SneakStyle. All rights reserved.</p>
-            </div>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>About SneakStyle</h3>
+            <p>
+              Your premier destination for authentic sneakers and fashion from
+              the world's top brands.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="products.html">Products</a></li>
+              <li><a href="cart.html">Cart</a></li>
+              <li><a href="account.html">My Account</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h3>Contact</h3>
+            <p>Email: support@sneakstyle.com</p>
+            <p>Phone: (555) 123-4567</p>
+          </div>
         </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 SneakStyle. All rights reserved.</p>
+        </div>
+      </div>
     </footer>
 
     <script src="js/main.js"></script>
     <script src="js/products.js"></script>
-</body>
+  </body>
 </html>

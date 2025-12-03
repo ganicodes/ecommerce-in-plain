@@ -101,7 +101,11 @@ INSERT INTO users (username, email, password, full_name, is_admin) VALUES
 
 -- Insert Sample Admin User (password: user123)
 INSERT INTO users (username, email, password, full_name, is_admin) VALUES
-('user', 'user@sneakstyle.com', '$2a$10$8Sns4WB5b3jFSGAZCIS24OZw7aZrbG0KNAjlJ3SJOII9Xw7F9NPkq', 'Regular User', FALSE);
+('User', 'user@sneakstyle.com', '$2a$10$8Sns4WB5b3jFSGAZCIS24OZw7aZrbG0KNAjlJ3SJOII9Xw7F9NPkq', 'Regular User', FALSE);
+
+-- Insert Sample Admin User (password: user123)
+INSERT INTO users (username, email, password, full_name, is_admin) VALUES
+('Hajera', 'hajera@sneakstyle.com', '$2a$10$8Sns4WB5b3jFSGAZCIS24OZw7aZrbG0KNAjlJ3SJOII9Xw7F9NPkq', 'Regular User', FALSE);
 
 -- Insert Sample Products
 INSERT INTO products (name, brand, description, price, image_url, category, stock_quantity) VALUES

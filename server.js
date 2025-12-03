@@ -214,8 +214,8 @@ app.get("/api/products", (req, res) => {
   }
 
   if (search) {
-    query += " AND (name LIKE ? OR description LIKE ?)";
-    params.push(`%${search}%`, `%${search}%`);
+    query += " AND (name LIKE ? OR description LIKE ? OR brand LIKE ?)";
+    params.push(`%${search}%`, `%${search}%`, `%${search}%`);
   }
 
   query += " ORDER BY created_at DESC";
