@@ -3,7 +3,9 @@
 // Load featured products
 async function loadFeaturedProducts() {
     try {
-        const response = await fetch('/api/products');
+        const response = await fetch('/api/products', {
+            credentials: 'include'
+        });
         const products = await response.json();
 
         // Display first 8 products as featured

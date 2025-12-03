@@ -78,6 +78,10 @@ a {
     background: #218838;
 }
 
+.btn-checkout{
+    margin-bottom: 8px;
+}
+
 /* ==================== HEADER ==================== */
 .header {
     background: white;

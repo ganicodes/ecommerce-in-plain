@@ -69,7 +69,9 @@ function showAdminTab(tabName) {
 // Load admin products
 async function loadAdminProducts() {
     try {
-        const response = await fetch('/api/products');
+        const response = await fetch('/api/products', {
+            credentials: 'include'
+        });
         allProducts = await response.json();
         displayAdminProducts();
     } catch (error) {
@@ -206,12 +208,14 @@ async function handleProductSubmit(event) {
             // Update product
             response = await fetch(`/api/admin/products/${editingProductId}`, {
                 method: 'PUT',
+                credentials: 'include',
                 body: formData // Send as FormData, not JSON
             });
         } else {
             // Add new product
             response = await fetch('/api/admin/products', {
                 method: 'POST',
+                credentials: 'include',
                 body: formData // Send as FormData, not JSON
             });
         }
@@ -238,7 +242,8 @@ async function deleteProduct(productId) {
 
     try {
         const response = await fetch(`/api/admin/products/${productId}`, {
-            method: 'DELETE'
+            method: 'DELETE',
+            credentials: 'include'
         });
 
         if (response.ok) {
@@ -259,7 +264,9 @@ async function deleteProduct(productId) {
 // Load admin orders
 async function loadAdminOrders() {
     try {
-        const response = await fetch('/api/admin/orders');
+        const response = await fetch('/api/admin/orders', {
+            credentials: 'include'
+        });
         allOrders = await response.json();
         displayAdminOrders();
     } catch (error) {
@@ -322,6 +329,7 @@ async function updateOrderStatus(orderId, status) {
         const response = await fetch(`/api/admin/orders/${orderId}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
             body: JSON.stringify({ status })
         });
 
@@ -343,7 +351,9 @@ async function updateOrderStatus(orderId, status) {
 // Load admin users
 async function loadAdminUsers() {
     try {
-        const response = await fetch('/api/admin/users');
+        const response = await fetch('/api/admin/users', {
+            credentials: 'include'
+        });
         allUsers = await response.json();
         displayAdminUsers();
     } catch (error) {

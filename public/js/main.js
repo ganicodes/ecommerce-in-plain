@@ -3,27 +3,47 @@
 // Check authentication status
 async function checkAuth() {
     try {
-        const response = await fetch('/api/auth/status');
+        const response = await fetch('/api/auth/status', {
+            credentials: 'include'
+        });
         const data = await response.json();
         console.log("checkAuth | data: ", data);
 
         if (data.authenticated) {
-            document.getElementById('userGreeting')?.textContent = data.user.username;
-            document.getElementById('loginLink')?.style.display = 'none';
-            document.getElementById('accountLink')?.style.display = 'block';
-            document.getElementById('logoutLink')?.style.display = 'block';
+            const userGreeting = document.getElementById('userGreeting');
+            if (userGreeting) userGreeting.textContent = data.user.username;
+
+            const loginLink = document.getElementById('loginLink');
+            if (loginLink) loginLink.style.display = 'none';
+
+            const accountLink = document.getElementById('accountLink');
+            if (accountLink) accountLink.style.display = 'block';
+
+            const logoutLink = document.getElementById('logoutLink');
+            if (logoutLink) logoutLink.style.display = 'block';
 
             if (data.user.isAdmin) {
-                document.getElementById('adminLink')?.style.display = 'block';
+                const adminLink = document.getElementById('adminLink');
+                if (adminLink) adminLink.style.display = 'block';
             }
 
             return data.user;
         } else {
-            document.getElementById('userGreeting')?.textContent = 'Guest';
-            document.getElementById('loginLink')?.style.display = 'block';
-            document.getElementById('accountLink')?.style.display = 'none';
-            document.getElementById('logoutLink')?.style.display = 'none';
-            document.getElementById('adminLink')?.style.display = 'none';
+            const userGreeting = document.getElementById('userGreeting');
+            if (userGreeting) userGreeting.textContent = 'Guest';
+
+            const loginLink = document.getElementById('loginLink');
+            if (loginLink) loginLink.style.display = 'block';
+
+            const accountLink = document.getElementById('accountLink');
+            if (accountLink) accountLink.style.display = 'none';
+
+            const logoutLink = document.getElementById('logoutLink');
+            if (logoutLink) logoutLink.style.display = 'none';
+
+            const adminLink = document.getElementById('adminLink');
+            if (adminLink) adminLink.style.display = 'none';
+
             return null;
         }
     } catch (error) {
@@ -35,7 +55,10 @@ async function checkAuth() {
 // Logout function
 async function logout() {
     try {
-        await fetch('/api/logout', { method: 'POST' });
+        await fetch('/api/logout', {
+            method: 'POST',
+            credentials: 'include'
+        });
         window.location.href = 'index.html';
     } catch (error) {
         console.error('Logout failed:', error);
@@ -45,7 +68,9 @@ async function logout() {
 // Update cart count
 async function updateCartCount() {
     try {
-        const response = await fetch('/api/cart');
+        const response = await fetch('/api/cart', {
+            credentials: 'include'
+        });
         if (response.ok) {
             const cartItems = await response.json();
             const count = cartItems.reduce((sum, item) => sum + item.quantity, 0);
@@ -58,26 +83,6 @@ async function updateCartCount() {
         console.error('Failed to update cart count:', error);
     }
 }
-
-// Search products
-function searchProducts() {
-    const searchInput = document.getElementById('searchInput');
-    if (searchInput && searchInput.value.trim()) {
-        window.location.href = `products.html?search=${encodeURIComponent(searchInput.value.trim())}`;
-    }
-}
-
-// Handle search on Enter key
-document.addEventListener('DOMContentLoaded', () => {
-    const searchInput = document.getElementById('searchInput');
-    if (searchInput) {
-        searchInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                searchProducts();
-            }
-        });
-    }
-});
 
 // Format currency
 function formatCurrency(amount) {
@@ -114,8 +119,26 @@ function hideError(elementId) {
     }
 }
 
+// Search products
+function searchProducts() {
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput && searchInput.value.trim()) {
+        window.location.href = `products.html?search=${encodeURIComponent(searchInput.value.trim())}`;
+    }
+}
+
 // Initialize common functionality
 document.addEventListener('DOMContentLoaded', () => {
     checkAuth();
     updateCartCount();
+
+    // Handle search on Enter key
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput) {
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                searchProducts();
+            }
+        });
+    }
 });

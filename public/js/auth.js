@@ -1,5 +1,25 @@
 // Authentication page functionality
 
+// Check if user is already logged in and redirect
+async function checkAuthAndRedirect() {
+    try {
+        const response = await fetch('/api/auth/status', {
+            credentials: 'include'
+        });
+        const data = await response.json();
+
+        if (data.authenticated) {
+            // User is already logged in, redirect based on role
+            if (data.user.isAdmin) {
+                window.location.href = 'admin.html';
+            } else {
+                window.location.href = 'index.html';
+            }
+        }
+    } catch (error) {
+        console.error('Auth check failed:', error);
+    }
+}
 
 // Use showError and hideError from main.js if available
 if (typeof hideError === 'undefined') {
@@ -49,6 +69,7 @@ async function handleLogin(event) {
         const response = await fetch('/api/login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
             body: JSON.stringify({ username, password })
         });
 
@@ -92,6 +113,7 @@ async function handleRegister(event) {
         const response = await fetch('/api/register', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
             body: JSON.stringify({
                 username,
                 email,
@@ -114,3 +136,8 @@ async function handleRegister(event) {
         showError('registerError', 'Registration failed. Please try again.');
     }
 }
+
+// Initialize page - check if user is already logged in
+document.addEventListener('DOMContentLoaded', () => {
+    checkAuthAndRedirect();
+});

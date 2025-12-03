@@ -37,7 +37,9 @@ function showTab(tabName) {
 // Load orders
 async function loadOrders() {
     try {
-        const response = await fetch('/api/orders');
+        const response = await fetch('/api/orders', {
+            credentials: 'include'
+        });
         const orders = await response.json();
 
         const container = document.getElementById('ordersList');
@@ -81,7 +83,9 @@ async function loadOrders() {
 // View order details
 async function viewOrderDetails(orderId) {
     try {
-        const response = await fetch(`/api/orders/${orderId}`);
+        const response = await fetch(`/api/orders/${orderId}`, {
+            credentials: 'include'
+        });
         const order = await response.json();
 
         const modal = document.getElementById('orderDetailsModal');
@@ -139,7 +143,9 @@ function closeOrderModal() {
 // Load wishlist
 async function loadWishlist() {
     try {
-        const response = await fetch('/api/wishlist');
+        const response = await fetch('/api/wishlist', {
+            credentials: 'include'
+        });
         const wishlist = await response.json();
 
         const container = document.getElementById('wishlistGrid');
@@ -190,7 +196,8 @@ async function removeFromWishlist(wishlistId) {
 
     try {
         const response = await fetch(`/api/wishlist/${wishlistId}`, {
-            method: 'DELETE'
+            method: 'DELETE',
+            credentials: 'include'
         });
 
         if (response.ok) {

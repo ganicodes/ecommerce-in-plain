@@ -5,7 +5,9 @@ let cartItems = [];
 // Load cart items
 async function loadCart() {
     try {
-        const response = await fetch('/api/cart');
+        const response = await fetch('/api/cart', {
+            credentials: 'include'
+        });
 
         if (response.status === 401) {
             window.location.href = 'login.html';
@@ -85,6 +87,7 @@ async function updateQuantity(cartId, newQuantity) {
         const response = await fetch(`/api/cart/${cartId}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
             body: JSON.stringify({ quantity: newQuantity })
         });
 
@@ -105,7 +108,8 @@ async function removeFromCart(cartId) {
 
     try {
         const response = await fetch(`/api/cart/${cartId}`, {
-            method: 'DELETE'
+            method: 'DELETE',
+            credentials: 'include'
         });
 
         if (response.ok) {
@@ -165,6 +169,7 @@ async function handleCheckout(event) {
         const response = await fetch('/api/orders', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
             body: JSON.stringify({
                 shipping_address: shippingAddress,
                 payment_method: paymentMethod,

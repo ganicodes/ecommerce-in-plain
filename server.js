@@ -63,15 +63,20 @@ db.connect((err) => {
 // Middleware
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
-app.use(express.static("public"));
 app.use(
   session({
-    secret: process.env.SESSION_SECRET,
+    secret: process.env.SESSION_SECRET || 'your-secret-key-change-in-production',
     resave: false,
     saveUninitialized: false,
-    cookie: { maxAge: 24 * 60 * 60 * 1000 }, // 24 hours
+    cookie: {
+      maxAge: 24 * 60 * 60 * 1000, // 24 hours
+      httpOnly: true,
+      secure: false, // Set to true only if using HTTPS
+      sameSite: 'lax'
+    }
   })
 );
+app.use(express.static("public"));
 
 // Authentication Middleware
 const isAuthenticated = (req, res, next) => {
@@ -149,13 +154,21 @@ app.post("/api/login", (req, res) => {
     req.session.username = user.username;
     req.session.isAdmin = user.is_admin;
 
-    res.json({
-      message: "Login successful",
-      user: {
-        id: user.user_id,
-        username: user.username,
-        isAdmin: user.is_admin,
-      },
+    // Save session explicitly
+    req.session.save((err) => {
+      if (err) {
+        console.error('Session save error:', err);
+        return res.status(500).json({ error: "Session error" });
+      }
+
+      res.json({
+        message: "Login successful",
+        user: {
+          id: user.user_id,
+          username: user.username,
+          isAdmin: user.is_admin,
+        },
+      });
     });
   });
 });

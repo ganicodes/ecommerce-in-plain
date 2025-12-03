@@ -19,7 +19,9 @@ async function loadProductDetails() {
     }
 
     try {
-        const response = await fetch(`/api/products/${productId}`);
+        const response = await fetch(`/api/products/${productId}`, {
+            credentials: 'include'
+        });
         if (!response.ok) {
             throw new Error('Product not found');
         }
@@ -136,6 +138,7 @@ async function addToCart() {
         const response = await fetch('/api/cart', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
             body: JSON.stringify({
                 product_id: currentProduct.product_id,
                 size: selectedSize || null,
@@ -170,6 +173,7 @@ async function addToWishlist() {
         const response = await fetch('/api/wishlist', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
             body: JSON.stringify({
                 product_id: currentProduct.product_id
             })
