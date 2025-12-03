@@ -127,6 +127,28 @@ function searchProducts() {
     }
 }
 
+// User menu dropdown toggle (Login/My Account/Logout)
+document.addEventListener('DOMContentLoaded', () => {
+    const userMenu = document.querySelector('.user-menu');
+    const dropdown = document.querySelector('.user-menu .dropdown');
+    if (userMenu && dropdown) {
+        userMenu.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdown.style.display = (dropdown.style.display === 'block') ? 'none' : 'block';
+        });
+        // Hide dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (dropdown.style.display === 'block') {
+                dropdown.style.display = 'none';
+            }
+        });
+        // Prevent dropdown from closing when clicking inside
+        dropdown.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+    }
+});
+
 // Initialize common functionality
 document.addEventListener('DOMContentLoaded', () => {
     checkAuth();

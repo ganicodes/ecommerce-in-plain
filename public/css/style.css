@@ -242,10 +242,6 @@ a {
     cursor: pointer;
 }
 
-.user-menu:hover .dropdown {
-    display: block;
-}
-
 .dropdown {
     display: none;
     position: absolute;
@@ -258,6 +254,7 @@ a {
     min-width: 180px;
     overflow: hidden;
     border: 1px solid rgba(102, 126, 234, 0.1);
+    z-index: 1001;
 }
 
 .dropdown a {
