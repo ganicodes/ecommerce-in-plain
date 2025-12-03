@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SneakStyle - Premium Sneakers & Fashion</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <a href="index.html">SneakStyle</a>
+                </div>
+
+                <nav class="nav-menu">
+                    <a href="index.html">Home</a>
+                    <a href="products.html?brand=Nike">Nike</a>
+                    <a href="products.html?brand=Adidas">Adidas</a>
+                    <a href="products.html?brand=Puma">Puma</a>
+                    <a href="products.html?brand=Converse">Converse</a>
+                </nav>
+
+                <div class="nav-actions">
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search sneakers...">
+                        <button onclick="searchProducts()">🔍</button>
+                    </div>
+                    <a href="cart.html" class="cart-icon">
+                        🛒 <span id="cartCount" class="badge">0</span>
+                    </a>
+                    <div class="user-menu">
+                        <span id="userGreeting">Guest</span>
+                        <div class="dropdown">
+                            <a href="login.html" id="loginLink">Login</a>
+                            <a href="account.html" id="accountLink" style="display:none;">My Account</a>
+                            <a href="admin.html" id="adminLink" style="display:none;">Admin</a>
+                            <a href="#" id="logoutLink" style="display:none;" onclick="logout()">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Step Into Style</h1>
+            <p>Discover the latest sneakers from top brands</p>
+            <a href="products.html" class="btn btn-primary">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-section">
+        <div class="container">
+            <h2 class="section-title">Featured Sneakers</h2>
+            <div id="featuredProducts" class="product-grid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="brands-section">
+        <div class="container">
+            <h2 class="section-title">Shop by Brand</h2>
+            <div class="brands-grid">
+                <a href="products.html?brand=Nike" class="brand-card">
+                    <h3>Nike</h3>
+                    <p>Explore Collection</p>
+                </a>
+                <a href="products.html?brand=Adidas" class="brand-card">
+                    <h3>Adidas</h3>
+                    <p>Explore Collection</p>
+                </a>
+                <a href="products.html?brand=Puma" class="brand-card">
+                    <h3>Puma</h3>
+                    <p>Explore Collection</p>
+                </a>
+                <a href="products.html?brand=Converse" class="brand-card">
+                    <h3>Converse</h3>
+                    <p>Explore Collection</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About SneakStyle</h3>
+                    <p>Your premier destination for authentic sneakers and fashion from the world's top brands.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="account.html">My Account</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>Email: support@sneakstyle.com</p>
+                    <p>Phone: (555) 123-4567</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Policies</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 SneakStyle. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>

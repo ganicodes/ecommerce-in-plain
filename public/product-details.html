@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - SneakStyle</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <a href="index.html">SneakStyle</a>
+                </div>
+
+                <nav class="nav-menu">
+                    <a href="index.html">Home</a>
+                    <a href="products.html?brand=Nike">Nike</a>
+                    <a href="products.html?brand=Adidas">Adidas</a>
+                    <a href="products.html?brand=Puma">Puma</a>
+                    <a href="products.html?brand=Converse">Converse</a>
+                </nav>
+
+                <div class="nav-actions">
+                    <a href="cart.html" class="cart-icon">
+                        🛒 <span id="cartCount" class="badge">0</span>
+                    </a>
+                    <div class="user-menu">
+                        <span id="userGreeting">Guest</span>
+                        <div class="dropdown">
+                            <a href="login.html" id="loginLink">Login</a>
+                            <a href="account.html" id="accountLink" style="display:none;">My Account</a>
+                            <a href="admin.html" id="adminLink" style="display:none;">Admin</a>
+                            <a href="#" id="logoutLink" style="display:none;" onclick="logout()">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Product Details Section -->
+    <section class="product-details-section">
+        <div class="container">
+            <div id="productDetails" class="product-details-container">
+                <!-- Product details will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 SneakStyle. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/product-details.js"></script>
+</body>
+</html>

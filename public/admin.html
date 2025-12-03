@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SneakStyle</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <a href="index.html">SneakStyle Admin</a>
+                </div>
+
+                <nav class="nav-menu">
+                    <a href="index.html">Home</a>
+                </nav>
+
+                <div class="nav-actions">
+                    <div class="user-menu">
+                        <span id="userGreeting">Admin</span>
+                        <div class="dropdown">
+                            <a href="#" id="logoutLink" onclick="logout()">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Dashboard -->
+    <section class="admin-section">
+        <div class="container">
+            <h1>Admin Dashboard</h1>
+
+            <div class="admin-tabs">
+                <button class="tab-btn active" onclick="showAdminTab('products')">Manage Products</button>
+                <button class="tab-btn" onclick="showAdminTab('orders')">Manage Orders</button>
+                <button class="tab-btn" onclick="showAdminTab('users')">Manage Users</button>
+            </div>
+
+            <!-- Products Tab -->
+            <div id="productsTab" class="tab-content active">
+                <div class="admin-header">
+                    <h2>Products</h2>
+                    <button class="btn btn-primary" onclick="showAddProductForm()">+ Add Product</button>
+                </div>
+
+                <!-- Add/Edit Product Form -->
+                <div id="productForm" class="admin-form" style="display: none;">
+                    <h3 id="formTitle">Add New Product</h3>
+                    <form onsubmit="handleProductSubmit(event)">
+                        <input type="hidden" id="productId">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Product Name</label>
+                                <input type="text" id="productName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Brand</label>
+                                <select id="productBrand" required>
+                                    <option value="Nike">Nike</option>
+                                    <option value="Adidas">Adidas</option>
+                                    <option value="Puma">Puma</option>
+                                    <option value="Converse">Converse</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="productDescription" rows="3"></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Price ($)</label>
+                                <input type="number" id="productPrice" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Stock Quantity</label>
+                                <input type="number" id="productStock" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Image URL</label>
+                                <input type="text" id="productImage">
+                            </div>
+                            <div class="form-group">
+                                <label>Category</label>
+                                <input type="text" id="productCategory">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save Product</button>
+                            <button type="button" class="btn btn-secondary" onclick="hideProductForm()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="productsTable" class="admin-table">
+                    <!-- Products table will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="ordersTab" class="tab-content">
+                <h2>Orders</h2>
+                <div id="ordersTable" class="admin-table">
+                    <!-- Orders table will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Users Tab -->
+            <div id="usersTab" class="tab-content">
+                <h2>Users</h2>
+                <div id="usersTable" class="admin-table">
+                    <!-- Users table will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 SneakStyle. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
