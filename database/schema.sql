@@ -105,14 +105,14 @@ INSERT INTO users (username, email, password, full_name, is_admin) VALUES
 
 -- Insert Sample Products
 INSERT INTO products (name, brand, description, price, image_url, category, stock_quantity) VALUES
-('Air Max 90', 'Nike', 'Classic Nike Air Max sneakers with visible air cushioning', 129.99, 'https://via.placeholder.com/400x400?text=Nike+Air+Max+90', 'Nike', 50),
-('Ultraboost 22', 'Adidas', 'Premium running shoes with Boost technology', 180.00, 'https://via.placeholder.com/400x400?text=Adidas+Ultraboost', 'Adidas', 30),
-('Suede Classic', 'Puma', 'Iconic Puma suede sneakers in multiple colors', 75.00, 'https://via.placeholder.com/400x400?text=Puma+Suede', 'Puma', 40),
-('Chuck Taylor All Star', 'Converse', 'Timeless canvas high-top sneakers', 60.00, 'https://via.placeholder.com/400x400?text=Converse+Chuck+Taylor', 'Converse', 60),
-('Jordan 1 Retro', 'Nike', 'Legendary basketball sneakers with iconic design', 170.00, 'https://via.placeholder.com/400x400?text=Nike+Jordan+1', 'Nike', 25),
-('Stan Smith', 'Adidas', 'Classic tennis-inspired sneakers', 90.00, 'https://via.placeholder.com/400x400?text=Adidas+Stan+Smith', 'Adidas', 45),
-('RS-X', 'Puma', 'Bold retro-futuristic running sneakers', 110.00, 'https://via.placeholder.com/400x400?text=Puma+RS-X', 'Puma', 35),
-('One Star', 'Converse', 'Vintage skate shoes with star logo', 70.00, 'https://via.placeholder.com/400x400?text=Converse+One+Star', 'Converse', 50);
+('Air Max 90', 'Nike', 'Classic Nike Air Max sneakers with visible air cushioning', 129.99, '/uploads/nike-airmax-90.webp', 'Nike', 50),
+('Ultraboost 22', 'Adidas', 'Premium running shoes with Boost technology', 180.00, '/uploads/adidas-ultraboost-22.webp', 'Adidas', 30),
+('Suede Classic', 'Puma', 'Iconic Puma suede sneakers in multiple colors', 75.00, '/uploads/puma-suede-classic.webp', 'Puma', 40),
+('Chuck Taylor All Star', 'Converse', 'Timeless canvas high-top sneakers', 60.00, '/uploads/converse-chuck-taylor-all-star.avif', 'Converse', 60),
+('Jordan 1 Retro', 'Nike', 'Legendary basketball sneakers with iconic design', 170.00, '/uploads/nike-jordan-1-retro.webp', 'Nike', 25),
+('Stan Smith', 'Adidas', 'Classic tennis-inspired sneakers', 90.00, '/uploads/stan-smith-shoes-white.avif', 'Adidas', 45),
+('RS-X', 'Puma', 'Bold retro-futuristic running sneakers', 110.00, '/uploads/puma-rs-x.webp', 'Puma', 35),
+('One Star', 'Converse', 'Vintage skate shoes with star logo', 70.00, '/uploads/converse-one-star.webp', 'Converse', 50);
 
 -- Insert Sample Sizes for Products
 INSERT INTO product_sizes (product_id, size, stock) VALUES
