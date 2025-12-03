@@ -43,14 +43,21 @@ Before running this project, make sure you have the following installed:
 
 If you haven't already, navigate to your project directory:
 
+**macOS/Linux:**
 ```bash
-cd /Users/gani9/Project/college-project
+cd /path/to/college-project
+```
+
+**Windows:**
+```cmd
+cd C:\path\to\college-project
 ```
 
 ### Step 2: Install Dependencies
 
 Install all required Node.js packages:
 
+**macOS/Linux/Windows:**
 ```bash
 npm install
 ```
@@ -62,32 +69,105 @@ This will install:
 - express-session
 - body-parser
 - dotenv
+- multer (for image uploads)
 
 ### Step 3: Set Up MySQL Database
 
-1. **Start MySQL Server**
-   - On macOS: MySQL should be running in System Preferences
-   - Or start via terminal: `mysql.server start`
+#### **For macOS:**
 
-2. **Login to MySQL**
+1. **Install MySQL** (if not already installed)
+   ```bash
+   # Using Homebrew
+   brew install mysql
+   
+   # Start MySQL service
+   brew services start mysql
+   ```
+
+2. **Start MySQL Server** (if already installed)
+   - **Option A:** System Preferences → MySQL → Start MySQL Server
+   - **Option B:** Terminal command:
+     ```bash
+     mysql.server start
+     ```
+
+3. **Login to MySQL**
    ```bash
    mysql -u root -p
    ```
-   Enter your MySQL root password when prompted.
+   Enter your MySQL root password when prompted (press Enter if no password is set).
 
-3. **Create and Import Database**
+4. **Create and Import Database**
    
-   Option A - From MySQL prompt:
+   **Option A - From MySQL prompt:**
    ```sql
-   source /Users/gani9/Project/college-project/database/schema.sql
+   source /absolute/path/to/college-project/database/schema.sql
    ```
    
-   Option B - From terminal:
+   **Option B - From terminal (recommended):**
    ```bash
    mysql -u root -p < database/schema.sql
    ```
 
-4. **Verify Database Creation**
+5. **Verify Database Creation**
+   ```bash
+   mysql -u root -p
+   ```
+   ```sql
+   USE sneakstyle_db;
+   SHOW TABLES;
+   ```
+   You should see 8 tables: users, products, product_sizes, cart, wishlist, orders, order_items, reviews
+
+#### **For Windows:**
+
+1. **Install MySQL** (if not already installed)
+   - Download MySQL installer from [https://dev.mysql.com/downloads/installer/](https://dev.mysql.com/downloads/installer/)
+   - Run the installer and choose "Developer Default"
+   - Set a root password during installation (remember this!)
+   - Complete the installation
+
+2. **Start MySQL Server** (if already installed)
+   - **Option A:** Services
+     - Press `Win + R`, type `services.msc`, press Enter
+     - Find "MySQL80" (or your version), right-click → Start
+   
+   - **Option B:** MySQL Workbench
+     - Open MySQL Workbench
+     - Click on your local instance to start the server
+
+3. **Add MySQL to PATH** (for command-line access)
+   - Open System Environment Variables:
+     - Right-click "This PC" → Properties → Advanced system settings
+     - Click "Environment Variables"
+   - Under "System variables", find "Path", click "Edit"
+   - Click "New" and add: `C:\Program Files\MySQL\MySQL Server 8.0\bin`
+   - Click OK on all windows
+   - **Restart your terminal/command prompt**
+
+4. **Login to MySQL**
+   ```cmd
+   mysql -u root -p
+   ```
+   Enter your MySQL root password when prompted.
+
+5. **Create and Import Database**
+   
+   **Option A - From MySQL prompt:**
+   ```sql
+   source C:/path/to/college-project/database/schema.sql
+   ```
+   Note: Use forward slashes (/) even on Windows
+   
+   **Option B - From Command Prompt (recommended):**
+   ```cmd
+   mysql -u root -p < database\schema.sql
+   ```
+
+6. **Verify Database Creation**
+   ```cmd
+   mysql -u root -p
+   ```
    ```sql
    USE sneakstyle_db;
    SHOW TABLES;
@@ -114,6 +194,7 @@ SESSION_SECRET=your_secret_key_here_change_in_production
 
 Start the Express server:
 
+**macOS/Linux/Windows:**
 ```bash
 npm start
 ```
@@ -129,6 +210,8 @@ You should see:
 Connected to MySQL database
 Server running on http://localhost:3000
 ```
+
+**Note for Windows:** If you get a firewall warning, click "Allow access" to let Node.js communicate over the network.
 
 ### Step 6: Access the Application
 
@@ -264,13 +347,19 @@ college-project/
 ```
 Error: ER_ACCESS_DENIED_ERROR
 ```
-**Solution:** Check your MySQL credentials in `.env` file
+**Solution:** 
+- Check your MySQL credentials in `.env` file
+- Verify MySQL password is correct
+- Make sure MySQL user has proper permissions
 
 ### Port Already in Use
 ```
 Error: EADDRINUSE :::3000
 ```
-**Solution:** Change PORT in `.env` or stop the process using port 3000
+**Solution:** 
+- Change PORT in `.env` or stop the process using port 3000
+- **macOS/Linux:** Find and kill process: `lsof -ti:3000 | xargs kill`
+- **Windows:** Find and kill process: `netstat -ano | findstr :3000` then `taskkill /PID <PID> /F`
 
 ### Session Issues
 ```
@@ -282,9 +371,36 @@ Error: secret option required for sessions
 ```
 Error: connect ECONNREFUSED
 ```
-**Solution:** Start MySQL server
-- macOS: System Preferences → MySQL → Start
-- Terminal: `mysql.server start`
+**Solution:** 
+- **macOS:** 
+  - System Preferences → MySQL → Start
+  - Or terminal: `mysql.server start`
+  - Or Homebrew: `brew services start mysql`
+  
+- **Windows:** 
+  - Services (`Win + R` → `services.msc`) → Find MySQL80 → Start
+  - Or use MySQL Workbench to start the server
+
+### MySQL Command Not Found (Windows)
+```
+'mysql' is not recognized as an internal or external command
+```
+**Solution:** 
+- Add MySQL to PATH (see Step 3 above)
+- Or use full path: `"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p`
+- Restart your terminal after adding to PATH
+
+### Cannot Import Database on Windows
+**Solution:** 
+- Make sure you're in the correct directory
+- Use forward slashes in paths: `source C:/path/to/schema.sql`
+- Or use: `mysql -u root -p < database\schema.sql` from project root
+
+### Node.js Not Found
+**Solution:** 
+- Install Node.js from [https://nodejs.org/](https://nodejs.org/)
+- **Windows:** Restart terminal after installation
+- Verify: `node --version` and `npm --version`
 
 ## 📝 Sample Data
 

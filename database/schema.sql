@@ -113,6 +113,7 @@ INSERT INTO products (name, brand, description, price, image_url, category, stoc
 ('Stan Smith', 'Adidas', 'Classic tennis-inspired sneakers', 90.00, '/uploads/stan-smith-shoes-white.avif', 'Adidas', 45),
 ('RS-X', 'Puma', 'Bold retro-futuristic running sneakers', 110.00, '/uploads/puma-rs-x.webp', 'Puma', 35),
 ('One Star', 'Converse', 'Vintage skate shoes with star logo', 70.00, '/uploads/converse-one-star.webp', 'Converse', 50);
+('React Element 87', 'Nike', 'Lightweight React cushioning', 170.00, '/uploads/converse-one-star.webp', 'Converse', 50);
 
 -- Insert Sample Sizes for Products
 INSERT INTO product_sizes (product_id, size, stock) VALUES

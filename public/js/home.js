@@ -9,7 +9,7 @@ async function loadFeaturedProducts() {
         const products = await response.json();
 
         // Display first 8 products as featured
-        const featuredProducts = products.slice(0, 8);
+        const featuredProducts = products.slice(0, 9);
         displayProducts(featuredProducts, 'featuredProducts');
     } catch (error) {
         console.error('Failed to load products:', error);
