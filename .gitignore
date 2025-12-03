@@ -2,3 +2,7 @@ node_modules/
 .env
 .DS_Store
 *.log
+
+# Ignore uploaded images but keep the directory
+public/uploads/*
+!public/uploads/.gitkeep

@@ -85,8 +85,14 @@
                         </div>
                         <div class="form-row">
                             <div class="form-group">
-                                <label>Image URL</label>
-                                <input type="text" id="productImage">
+                                <label>Product Image</label>
+                                <input type="file" id="productImage" accept="image/*" onchange="previewImage(this)">
+                                <small style="display: block; margin-top: 5px; color: #666;">
+                                    Upload image (max 5MB, JPG/PNG/GIF)
+                                </small>
+                                <div id="imagePreview" style="margin-top: 10px;">
+                                    <!-- Image preview will appear here -->
+                                </div>
                             </div>
                             <div class="form-group">
                                 <label>Category</label>
